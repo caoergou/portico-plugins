@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "minimax-m-plan",
+  "version": "2.0.0",
+  "publisher": "Portico",
+  "entries": [
+    {
+      "id": "usage",
+      "kind": "provider",
+      "subtype": "subscription",
+      "contract": 1,
+      "vendor": "minimax",
+      "product": "m-plan",
+      "regions": [
+        "global"
+      ],
+      "name": "MiniMax",
+      "aliases": [
+        "M Plan",
+        "MiniMax Coding Plan",
+        "海螺"
+      ],
+      "terms": "https://platform.minimax.io/docs/m-plan/usage-rules",
+      "reviewed": "2026-12-27",
+      "capabilities": {
+        "usage.read": {
+          "driver": "local-report-v1",
+          "source": "api"
+        }
+      }
+    }
+  ]
+}

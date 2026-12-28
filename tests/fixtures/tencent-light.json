@@ -1,0 +1,45 @@
+{
+  "Response": {
+    "TeamId": "private-fixture-team",
+    "Name": "private-fixture-package",
+    "AppId": "private-fixture-app",
+    "Uin": "private-fixture-owner",
+    "Status": "enable",
+    "StopReason": "NORMAL",
+    "PrepayResourceID": "private-fixture-resource",
+    "ProductType": "enterprise-auto",
+    "AutoRenewFlag": 1,
+    "UpdatedAt": "2026-12-02T08:00:00Z",
+    "PackageInfo": {
+      "TotalQuota": "300000000",
+      "TotalUsed": "85500000",
+      "TotalCycles": 3,
+      "CurrentCycle": 2,
+      "RemainCycles": 1,
+      "CycleUnit": "month",
+      "CycleQuota": "100000000",
+      "StartTime": "2026-11-12T00:00:00+08:00",
+      "ExpireTime": "2027-02-12T00:00:00+08:00",
+      "ExclusiveAllocated": "30000000",
+      "ExclusiveUsed": "11000000",
+      "SharedPool": "70000000",
+      "SharedUsed": "17500000"
+    },
+    "TokenSummary": {
+      "CycleSeq": 2,
+      "CycleStartTime": "2026-12-12T00:00:00+08:00",
+      "CycleEndTime": "2027-01-12T00:00:00+08:00",
+      "BillingItems": [
+        {
+          "BillingItem": "input",
+          "TotalQty": 27000000
+        },
+        {
+          "BillingItem": "output",
+          "TotalQty": 1500000
+        }
+      ]
+    },
+    "RequestId": "private-fixture-request"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "tencent-enterprise",
+  "version": "1.0.0",
+  "publisher": "Portico",
+  "entries": [
+    {
+      "id": "guangzhou",
+      "name": "Tencent TokenHub · Enterprise",
+      "aliases": ["腾讯云", "广州 Token 套餐", "TokenHub", "企业"],
+      "kind": "provider",
+      "subtype": "subscription",
+      "contract": 1,
+      "vendor": "tencent-tokenhub",
+      "product": "enterprise",
+      "regions": ["china"],
+      "terms": "https://cloud.tencent.com/document/product/1823/130659",
+      "reviewed": "2026-12-28",
+      "capabilities": {
+        "inference": {
+          "driver": "host-preset",
+          "preset": "tencent-token-plan"
+        }
+      }
+    }
+  ]
+}

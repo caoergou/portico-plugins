@@ -1,0 +1,40 @@
+{
+  "Success": true,
+  "Data": {
+    "Total": 2,
+    "PageNo": 1,
+    "PageSize": 10,
+    "Items": [
+      {
+        "InstanceCode": "private-fixture-instance-a",
+        "Status": "NORMAL",
+        "EquityList": [
+          {
+            "CycleInstanceId": "private-fixture-cycle-a",
+            "EquityType": "CREDITS",
+            "CycleStartTime": 1797868800000,
+            "CycleEndTime": 1800547200000,
+            "CycleTotalValue": 500,
+            "CycleSurplusValue": 330,
+            "CycleVersion": 1
+          }
+        ]
+      },
+      {
+        "InstanceCode": "private-fixture-instance-b",
+        "Status": "NORMAL",
+        "EquityList": [
+          {
+            "CycleInstanceId": "private-fixture-cycle-b",
+            "EquityType": "CREDITS",
+            "CycleStartTime": 1797004800000,
+            "CycleEndTime": 1799683200000,
+            "CycleTotalValue": 100,
+            "CycleSurplusValue": 25,
+            "CycleVersion": 1
+          }
+        ]
+      }
+    ]
+  }
+}

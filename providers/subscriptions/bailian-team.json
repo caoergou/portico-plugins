@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "bailian-team",
+  "version": "2.0.0",
+  "publisher": "Portico",
+  "entries": [
+    {
+      "id": "usage",
+      "kind": "provider",
+      "subtype": "subscription",
+      "contract": 1,
+      "vendor": "qwen",
+      "product": "team",
+      "regions": [
+        "china"
+      ],
+      "name": "Bailian Token Plan",
+      "aliases": [
+        "百炼",
+        "团队共享包",
+        "Model Studio"
+      ],
+      "terms": "https://help.aliyun.com/zh/model-studio/list-subscription-shared-packages",
+      "reviewed": "2026-12-28",
+      "capabilities": {
+        "usage.read": {
+          "driver": "local-report-v1",
+          "source": "export"
+        }
+      }
+    }
+  ]
+}

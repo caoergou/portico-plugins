@@ -1,0 +1,11 @@
+[Unit]
+Description=Read the last authorized Kiro CLI export once daily
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 UTC
+RandomizedDelaySec=3m
+Persistent=true
+Unit=portico-kiro-report.service
+
+[Install]
+WantedBy=timers.target

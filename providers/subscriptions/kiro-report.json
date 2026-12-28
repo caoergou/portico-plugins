@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "kiro-report",
+  "version": "2.0.0",
+  "publisher": "Portico",
+  "entries": [
+    {
+      "id": "usage",
+      "kind": "provider",
+      "subtype": "subscription",
+      "contract": 1,
+      "vendor": "kiro",
+      "product": "team-credits",
+      "regions": [
+        "standalone"
+      ],
+      "name": "Kiro",
+      "aliases": [
+        "AWS",
+        "IAM Identity Center",
+        "团队积分"
+      ],
+      "terms": "https://kiro.dev/docs/enterprise/monitor-and-track/user-activity/csv/",
+      "reviewed": "2026-12-27",
+      "capabilities": {
+        "usage.read": {
+          "driver": "local-report-v1",
+          "source": "export"
+        }
+      }
+    }
+  ]
+}

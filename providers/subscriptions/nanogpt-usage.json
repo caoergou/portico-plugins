@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "nanogpt-usage",
+  "version": "2.0.0",
+  "publisher": "Portico",
+  "entries": [
+    {
+      "id": "usage",
+      "kind": "provider",
+      "subtype": "subscription",
+      "contract": 1,
+      "vendor": "nanogpt",
+      "product": "subscription",
+      "regions": [
+        "standalone"
+      ],
+      "name": "NanoGPT",
+      "aliases": [
+        "Nano GPT",
+        "Subscription usage",
+        "输入与图片"
+      ],
+      "terms": "https://docs.nano-gpt.com/api-reference/management-api",
+      "reviewed": "2026-12-27",
+      "capabilities": {
+        "usage.read": {
+          "driver": "local-report-v1",
+          "source": "api"
+        }
+      }
+    }
+  ]
+}

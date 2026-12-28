@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "stepfun-token",
+  "version": "2.0.0",
+  "publisher": "Portico",
+  "entries": [
+    {
+      "id": "usage",
+      "kind": "provider",
+      "subtype": "subscription",
+      "contract": 1,
+      "vendor": "stepfun",
+      "product": "token-plan",
+      "regions": [
+        "standalone"
+      ],
+      "name": "StepFun",
+      "aliases": [
+        "阶跃星辰",
+        "Step Plan",
+        "Token Plan"
+      ],
+      "terms": "https://platform.stepfun.com/docs/zh/step-plan/usage",
+      "reviewed": "2026-12-27",
+      "capabilities": {
+        "usage.read": {
+          "driver": "local-report-v1",
+          "source": "export"
+        }
+      }
+    }
+  ]
+}
