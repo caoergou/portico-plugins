@@ -4,7 +4,7 @@
 
 Use only authorized data. Review the provider’s terms, region and organization approval before collecting. Some links below describe API fields only. A reported balance cannot establish forwarding rights or overage policy. Never infer it from gateway requests.
 
-Run commands from the repository root after [setup](install-and-verify.md). Store inputs in a restricted directory. In **Plugins**, install the matching reader and enter the `--source` value under **Connect a report**. Leave accounts blank unless you [verify a shared allowance](shared-allowances.md).
+Run commands from the repository root after [setup](install-and-verify.md). Store inputs in a restricted directory. In **Plugins**, install the matching reader and choose **Connect a report**. On the page that opens, expand **Connect report** and enter the `--source` value as the source name. Leave accounts blank unless you [verify a shared allowance](shared-allowances.md).
 
 - `source` is the filename prefix. `resource` is a stable alias for one upstream allowance. Start each with a lowercase English letter. Use only lowercase English letters, digits and hyphens, up to 64 characters. Use separate names per plan and organization. Keep out emails, real identifiers and secrets. Never commit inputs, private keys, reports or signed output.
 - Set `CAPTURED_AT` or `CAPTURE_TIME` where shown to the original capture time in ISO 8601 with a time zone. Saved JSON expires ten minutes after capture. Future, stale or unzoned times fail. Re-export stale data. Reprocessing cannot extend validity.
