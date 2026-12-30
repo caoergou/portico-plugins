@@ -8,6 +8,8 @@ Tollarch 自带的模型、网页搜索清单，以及实验性的 MCP 和图片
 
 [English](README.md)
 
+已在用 Portico？[升级网关时一起迁移已安装的插件](docs/upgrade-and-withdrawal.zh-CN.md)，可以保留原签名。
+
 ## 有哪些包
 
 | 供应商 | 需要提供 | 能看到什么 |

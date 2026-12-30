@@ -2,6 +2,34 @@
 
 # Upgrade or withdraw access
 
+## Move installed plugins from Portico to Tollarch
+
+Keep the original signed packages for the first restart. The gateway matches an installed entry by identity, signing key and payload digest. The filename is outside the signed payload. Signing today's declarations changes the payload, including the publisher name, and requires a separate review.
+
+1. Pause collection and stop the old gateway as part of the [gateway upgrade](https://github.com/caoergou/tollarch/blob/main/docs/guide/upgrade-and-backup.md). If you use the Kiro example, disable `portico-kiro-report.timer` and wait for its service to finish. Keep the old directory, reports and configuration for rollback.
+2. From the parent of your original `bundles` directory, run this example on Linux. Adjust the paths first. It creates a fresh directory and copies the signed files byte for byte. If any step fails, keep the old configuration and retry with a fresh destination.
+
+```sh
+(
+  set -eu
+  old=./bundles
+  new=./tollarch-bundles
+  mkdir -m 0750 -- "$new"
+  for src in "$old"/*.portico.json; do
+    test -f "$src" && test ! -L "$src" || exit 1
+    name=${src##*/}
+    dst="$new/${name%.portico.json}.tollarch.json"
+    cp -p -- "$src" "$dst"
+    cmp -- "$src" "$dst"
+  done
+  mkdir -m 0750 -- "$new/reports"
+)
+```
+
+3. Mount the original report directory read-only at the new `reports/` path. Keep source names and permissions. Give every gateway replica read access. Set `TOLLARCH_EXTENSION_DIR` to the new directory inside the gateway and carry over the same public key in `TOLLARCH_EXTENSION_PUBLIC_KEY`. For Compose, point `TOLLARCH_EXTENSION_HOST_DIR` to the new host directory. Keep private signing keys offline.
+4. Check the installed entries, publisher, key fingerprint, digest, report links and latest readings before resuming traffic. The original publisher will still say **Portico**. If a package differs, keep it paused and review it separately. Run only one collector per source. Check [the new Kiro service paths and permissions](runtime.md) before enabling `tollarch-kiro-report.timer`.
+5. To roll back, pause the new collector, restore the previous gateway and database together as described in the gateway guide, and reconnect the untouched directory and report mount. Verify readings before restarting the old timer.
+
 ## Pause or remove a reader
 
 Pausing automatic reads still allows a page visit to read the file. Disabling the entry stops both reads and preserves links. Disconnect reports before removing the entry. Neither action changes report files. [Stop the collector separately](runtime.md).
