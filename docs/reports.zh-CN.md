@@ -32,7 +32,7 @@ python3 tools/export.py minimax-m-plan --input local/usage.json --observed-at "$
 
 ## StepFun Token Plan
 
-两个新包需要 Portico 识别 `expiring`、`resetting`、`images` 和 `input-tokens`。若宿主版本较早，请先升级再接入。两者仅用于条款许可的本人用量查看，均不增加分发资格。在任何共享环境部署前，先核对报告是否获准由该环境的所有管理员读取。
+两个新包需要 Tollarch 识别 `expiring`、`resetting`、`images` 和 `input-tokens`。若宿主版本较早，请先升级再接入。两者仅用于条款许可的本人用量查看，均不增加分发资格。在任何共享环境部署前，先核对报告是否获准由该环境的所有管理员读取。
 
 按[官方说明](https://platform.stepfun.com/docs/zh/step-plan/usage)获取单个订阅桶的响应，不支持旧版按次套餐或叠加包。[Step Plan 条款](https://platform.stepfun.com/docs/zh/agreement/step-plan)限制使用账户及接入方式。只导入原始用量 JSON。按响应中的 `observed_at_ms` 计算十分钟有效期，最迟在订阅到期时失效。以原始积分相减计算已用量。积分到期不代表会补发，下次重置也不代表获赠重置权益。报告不包含账号或订阅标识。若拿到官方 401 的 `invalid_api_key` JSON，附加 `--observed-at` 及真实错误响应时间以发布需重新授权状态。正常响应不接受时间覆盖。没有可信时间的错误文件不会替换旧报告，旧读数到期即失效。
 

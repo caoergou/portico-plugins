@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-一个 JSON 文件声明一个包。一个包有一个或多个条目，每个条目只申请一种能力。`tools/sign.py` 把声明签成 Portico 可以校验的 `*.portico.json` 包。
+一个 JSON 文件声明一个包。一个包有一个或多个条目，每个条目只申请一种能力。`tools/sign.py` 把声明签成 Tollarch 可以校验的 `*.tollarch.json` 包。
 
 | 文件 | 报告或预设标识 | 名称 | 能力 | 适用区域 | 条款核对日期 |
 |---|---|---|---|---|---|

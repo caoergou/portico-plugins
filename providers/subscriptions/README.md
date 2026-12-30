@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-One JSON file declares one package. A package holds one or more entries, and each entry asks for exactly one capability. `tools/sign.py` turns a declaration into a signed `*.portico.json` package that Portico can verify.
+One JSON file declares one package. A package holds one or more entries, and each entry asks for exactly one capability. `tools/sign.py` turns a declaration into a signed `*.tollarch.json` package that Tollarch can verify.
 
 | File | Report or preset ID | Name | Capability | Regions | Terms reviewed |
 |---|---|---|---|---|---|

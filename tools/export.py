@@ -1,4 +1,4 @@
-"""Normalize only authorized usage data into the Portico report directory."""
+"""Normalize only authorized usage data into the Tollarch report directory."""
 import argparse
 import csv
 import fcntl
@@ -276,7 +276,7 @@ def bailian(data, observed):
             start, end = (milliseconds(row[field]) for field in ('CycleStartTime', 'CycleEndTime'))
             if start.year < 2000 or not start <= observed < end or left > total:
                 raise ValueError('inconsistent shared credits or dates')
-            # Portico derives remaining credits from two float64 quantities.
+            # Tollarch derives remaining credits from two float64 quantities.
             # Reject a lossy subtraction before it can signal false exhaustion.
             used = float(total-left)
             restored = float(total)-used
@@ -463,7 +463,7 @@ def main():
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--source', required=True)
     parser.add_argument('--resource', required=True)
-    parser.add_argument('--allowance-ref', help='optional verified allowance reference from Portico')
+    parser.add_argument('--allowance-ref', help='optional verified allowance reference from Tollarch')
     parser.add_argument('--window', help='select one Bailian package cycle by its exported credit-… reference')
     args = parser.parse_args()
     if args.window is not None and args.plugin != 'bailian-team':

@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "workspace-grants",
   "version": "2.0.0",
-  "publisher": "Portico",
+  "publisher": "Tollarch",
   "entries": [
     {
       "id": "usage",
@@ -20,7 +20,7 @@
         "重置权益",
         "自有套餐"
       ],
-      "terms": "https://github.com/caoergou/portico-plugins/blob/main/docs/reports.md",
+      "terms": "https://github.com/caoergou/tollarch-plugins/blob/main/docs/reports.md",
       "reviewed": "2026-12-27",
       "capabilities": {
         "usage.read": {
