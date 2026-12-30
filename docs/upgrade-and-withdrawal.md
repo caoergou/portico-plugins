@@ -27,7 +27,7 @@ Keep the original signed packages for the first restart. The gateway matches an 
 ```
 
 3. Mount the original report directory read-only at the new `reports/` path. Keep source names and permissions. Give every gateway replica read access. Set `TOLLARCH_EXTENSION_DIR` to the new directory inside the gateway and carry over the same public key in `TOLLARCH_EXTENSION_PUBLIC_KEY`. For Compose, point `TOLLARCH_EXTENSION_HOST_DIR` to the new host directory. Keep private signing keys offline.
-4. Check the installed entries, publisher, key fingerprint, digest, report links and latest readings before resuming traffic. The original publisher will still say **Portico**. If a package differs, keep it paused and review it separately. Run only one collector per source. Check [the new Kiro service paths and permissions](runtime.md) before enabling `tollarch-kiro-report.timer`.
+4. Check the installed entries, publisher, key fingerprint, digest, report links and latest readings before resuming traffic. The original publisher will still say **Portico**. If a package differs, keep it paused and review it separately. Run only one collector per source. For Kiro, point both `--out` and `ReadWritePaths` in the [new service](runtime.md) at the host directory backing that report mount. Check that the collector can write there and the gateway can read the resulting file. Verify one manual run before enabling `tollarch-kiro-report.timer`.
 5. To roll back, pause the new collector, restore the previous gateway and database together as described in the gateway guide, and reconnect the untouched directory and report mount. Verify readings before restarting the old timer.
 
 ## Pause or remove a reader
