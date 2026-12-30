@@ -6,7 +6,7 @@
 
 Keep the original signed packages for the first restart. The gateway matches an installed entry by identity, signing key and payload digest. The filename is outside the signed payload. Signing today's declarations changes the payload, including the publisher name, and requires a separate review.
 
-1. Pause collection and stop the old gateway as part of the [gateway upgrade](https://github.com/caoergou/tollarch/blob/main/docs/guide/upgrade-and-backup.md). If you use the Kiro example, disable `portico-kiro-report.timer` and wait for its service to finish. Keep the old directory, reports and configuration for rollback.
+1. Pause collection and stop the old gateway as part of the [gateway upgrade](https://github.com/caoergou/tollarch/blob/main/docs/guide/upgrade-and-backup.md). If you use the Kiro example, record whether the timer was enabled and active. Run `systemctl disable --now portico-kiro-report.timer` and wait for its service to finish. Keep the old directory, reports and configuration for rollback.
 2. From the parent of your original `bundles` directory, run this example on Linux. Adjust the paths first. It creates a fresh directory and copies the signed files byte for byte. If any step fails, keep the old configuration and retry with a fresh destination.
 
 ```sh
@@ -27,8 +27,8 @@ Keep the original signed packages for the first restart. The gateway matches an 
 ```
 
 3. Mount the original report directory read-only at the new `reports/` path. Keep source names and permissions. Give every gateway replica read access. Set `TOLLARCH_EXTENSION_DIR` to the new directory inside the gateway and carry over the same public key in `TOLLARCH_EXTENSION_PUBLIC_KEY`. For Compose, point `TOLLARCH_EXTENSION_HOST_DIR` to the new host directory. Keep private signing keys offline.
-4. Check the installed entries, publisher, key fingerprint, digest, report links and latest readings before resuming traffic. The original publisher will still say **Portico**. If a package differs, keep it paused and review it separately. Run only one collector per source. For Kiro, point both `--out` and `ReadWritePaths` in the [new service](runtime.md) at the host directory backing that report mount. Check that the collector can write there and the gateway can read the resulting file. Verify one manual run before enabling `tollarch-kiro-report.timer`.
-5. To roll back, pause the new collector, restore the previous gateway and database together as described in the gateway guide, and reconnect the untouched directory and report mount. Verify readings before restarting the old timer.
+4. Check the installed entries, publisher, key fingerprint, digest, report links and latest readings before resuming traffic. The original publisher will still say **Portico**. If a package differs, keep it paused and review it separately. Run only one collector per source. For Kiro, make sure `ConditionPathExists` and `--input` both point at the CSV delivered by the sync job. Point both `--out` and `ReadWritePaths` in the [new service](runtime.md) at the host directory backing that report mount. Check that the collector can write there and the gateway can read the resulting file. Verify that one manual run updates the report timestamp. If the old timer was enabled and active, run `systemctl enable --now tollarch-kiro-report.timer`. Otherwise preserve the previous schedule.
+5. To roll back Kiro, run `systemctl disable --now tollarch-kiro-report.timer` and wait for its service to finish. Restore the previous gateway and database together as described in the gateway guide, then reconnect the original directory and report mount. Verify readings and restore the previous collection schedule. For a previously enabled and active Kiro timer, run `systemctl enable --now portico-kiro-report.timer`.
 
 ## Pause or remove a reader
 
