@@ -95,7 +95,7 @@ class Reports(unittest.TestCase):
             subprocess.run(['openssl','genpkey','-algorithm','ED25519','-out',str(key)],check=True)
             for manifest in Path('providers/subscriptions').glob('*.json'):
                 sign(manifest,key,root)
-                env = json.loads((root/(manifest.stem+'.portico.json')).read_bytes())
+                env = json.loads((root/(manifest.stem+'.tollarch.json')).read_bytes())
                 self.assertEqual(set(env),{'payload','signature'})
                 self.assertNotIn("PRIVATE",str(env))
 

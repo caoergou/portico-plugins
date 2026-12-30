@@ -1,6 +1,6 @@
 *.pem
 *.key
-*.portico.json
+*.tollarch.json
 __pycache__/
 local/
 reports/

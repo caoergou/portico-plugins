@@ -1,0 +1,27 @@
+[Unit]
+Description=Convert a Kiro organization CSV to one Tollarch usage report
+ConditionPathExists=/var/lib/tollarch-input/kiro-cli.csv
+
+[Service]
+Type=oneshot
+User=tollarch-collector
+Group=tollarch-reports
+UMask=0027
+ExecStart=/usr/bin/python3 -I -B /opt/tollarch-collectors/export.py kiro-report --input /var/lib/tollarch-input/kiro-cli.csv --out /var/lib/tollarch-reports --source daily-cli --resource team-cli --group-readable
+TimeoutStartSec=45s
+MemoryMax=128M
+TasksMax=4
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=/var/lib/tollarch-reports
+RestrictSUIDSGID=yes
+LockPersonality=yes

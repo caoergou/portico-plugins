@@ -12,5 +12,5 @@ A missing or changed package pauses reads. To upgrade, disconnect reports, remov
 
 1. Review dependent accounts. Disable the preset to stop new calls through it. Add no accounts while disabled. Accepted requests may finish and consume quota.
 2. To revoke permission, open **Providers → Subscriptions**, find the account under distribution permissions and choose **Withdraw access**. Withdraw dependent approvals before removal. Replacing files never grants or withdraws model permissions.
-3. Keep the same identity and permission across versions. Review the new target and terms. Follow the [replacement procedure](https://github.com/caoergou/portico/blob/main/docs/api.md#author-a-provider-preset). To roll back, stage the original signed artifact and repeat review.
+3. Keep the same identity and permission across versions. Review the new target and terms. Follow the [replacement procedure](https://github.com/caoergou/tollarch/blob/main/docs/api.md#author-a-provider-preset). To roll back, stage the original signed artifact and repeat review.
 4. Changing versions or enabling the preset creates a new activation. Update the agreement reference and approve again. Rollback cannot restore revoked approvals.

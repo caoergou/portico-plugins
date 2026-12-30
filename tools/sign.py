@@ -95,7 +95,7 @@ def sign(path, key, destination):
         raise ValueError('Expected Ed25519')
     data = {k: base64.b64encode(v).decode('ascii')
             for k, v in [('payload', payload), ('signature', signature)]}
-    target = destination / (spec['id'] + '.portico.json')
+    target = destination / (spec['id'] + '.tollarch.json')
     with tempfile.NamedTemporaryFile(dir=destination, delete=False, mode='w') as output:
         json.dump(data, output)
     Path(output.name).replace(target)

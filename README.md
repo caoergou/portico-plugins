@@ -1,10 +1,10 @@
-# portico-plugins
+# tollarch-plugins
 
-This repository holds optional signed packages for [Portico](https://github.com/caoergou/portico), currently seven read-only subscription usage reports and one provider preset.
+This repository holds optional signed packages for [Tollarch](https://github.com/caoergou/tollarch), currently seven read-only subscription usage reports and one provider preset.
 
-Portico ships its own [manifests](https://github.com/caoergou/portico/tree/main/plugins) for models and web search, plus experimental MCP and image generation. You install entries from this repository separately.
+Tollarch ships its own [manifests](https://github.com/caoergou/tollarch/tree/main/plugins) for models and web search, plus experimental MCP and image generation. You install entries from this repository separately.
 
-> **Early and changing quickly.** Portico works without these packages.
+> **Early and changing quickly.** Tollarch works without these packages.
 
 [简体中文](README.zh-CN.md)
 
@@ -31,7 +31,7 @@ From the repository root on Linux with Python 3.10 or later, run this without a 
 python3 tools/example.py --out local/bundles/reports
 ```
 
-Open `local/bundles/reports/sample.usage.json`. Look for 72 of 100 daily requests and 240 of 500 rolling credits. [Show the sample in Portico](docs/install-and-verify.md).
+Open `local/bundles/reports/sample.usage.json`. Look for 72 of 100 daily requests and 240 of 500 rolling credits. [Show the sample in Tollarch](docs/install-and-verify.md).
 
 ## Repository layout
 
@@ -51,4 +51,4 @@ Open `local/bundles/reports/sample.usage.json`. Look for 72 of 100 daily request
 
 Licensed under [Apache-2.0](LICENSE).
 
-Report security problems privately using [Portico’s security instructions](https://github.com/caoergou/portico/blob/main/SECURITY.md). Omit secrets and prompt contents.
+Report security problems privately using [Tollarch’s security instructions](https://github.com/caoergou/tollarch/blob/main/SECURITY.md). Omit secrets and prompt contents.

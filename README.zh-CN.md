@@ -1,10 +1,10 @@
-# portico-plugins
+# tollarch-plugins
 
-这里提供 [Portico](https://github.com/caoergou/portico) 的可选签名包，目前有七种只读订阅用量报告和一个供应商预设。
+这里提供 [Tollarch](https://github.com/caoergou/tollarch) 的可选签名包，目前有七种只读订阅用量报告和一个供应商预设。
 
-Portico 自带的模型、网页搜索清单，以及实验性的 MCP 和图片生成清单，都在[主仓库](https://github.com/caoergou/portico/tree/main/plugins)。这里的条目按需另行安装。
+Tollarch 自带的模型、网页搜索清单，以及实验性的 MCP 和图片生成清单，都在[主仓库](https://github.com/caoergou/tollarch/tree/main/plugins)。这里的条目按需另行安装。
 
-> **项目还在早期，变化很快。** 不装这些包也能用 Portico。
+> **项目还在早期，变化很快。** 不装这些包也能用 Tollarch。
 
 [English](README.md)
 
@@ -31,7 +31,7 @@ Portico 自带的模型、网页搜索清单，以及实验性的 MCP 和图片�
 python3 tools/example.py --out local/bundles/reports
 ```
 
-打开 `local/bundles/reports/sample.usage.json`。每日 100 次请求已用 72 次，滚动窗口的 500 积分已用 240。[在 Portico 中查看样例](docs/install-and-verify.zh-CN.md)。
+打开 `local/bundles/reports/sample.usage.json`。每日 100 次请求已用 72 次，滚动窗口的 500 积分已用 240。[在 Tollarch 中查看样例](docs/install-and-verify.zh-CN.md)。
 
 ## 目录结构
 
@@ -51,4 +51,4 @@ python3 tools/example.py --out local/bundles/reports
 
 采用 [Apache-2.0 许可](LICENSE)。
 
-发现安全问题，请按 [Portico 安全指引](https://github.com/caoergou/portico/blob/main/SECURITY.md)私下报告。请勿附上密钥或提示词内容。
+发现安全问题，请按 [Tollarch 安全指引](https://github.com/caoergou/tollarch/blob/main/SECURITY.md)私下报告。请勿附上密钥或提示词内容。

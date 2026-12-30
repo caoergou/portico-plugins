@@ -8,6 +8,6 @@
 2. 每个条目只申请一种能力。只读报告使用 `usage.read`、`local-report-v1`，来源选 `api` 或 `export`。另写独立转换器和离线测试。按 `tools/example.py` 组织报告。重置权益未知时省略 `resets`，确认为零时填 `[]`，`covers` 引用本报告内的窗口。
 3. `inference` 单独声明和安装。签名器只允许 `tencent-enterprise.guangzhou` 使用 `host-preset` 引用 `tencent-token-plan`。换版本也不能复用 `tencent-token-plan.usage`。未知预设会被拒绝。
 4. 提交前运行 `PYTHONPATH=tools python3 -m unittest discover -s tests`。用 `tests/test_host_preset.py` 检查合法声明、区域不符、权限升级和未知实现。
-5. [签名](install-and-verify.zh-CN.md)时，签名器用 Ed25519 签署整个包的原始字节，最多 24,000 字节。`<id>.portico.json` 中的 `payload` 和 `signature` 分别用 Base64 编码，外层文件不得超过 32 KiB。Portico 验证整包，固定公钥和内容的 SHA-256 指纹。各条目独立安装。
+5. [签名](install-and-verify.zh-CN.md)时，签名器用 Ed25519 签署整个包的原始字节，最多 24,000 字节。`<id>.tollarch.json` 中的 `payload` 和 `signature` 分别用 Base64 编码，外层文件不得超过 32 KiB。Tollarch 验证整包，固定公钥和内容的 SHA-256 指纹。各条目独立安装。
 
 新增类型时先在主程序定义契约、权限和执行边界，再给签名器增加校验和测试。仓库根目录按类型分组，下设子类型目录。未支持的类型会被拒绝。
