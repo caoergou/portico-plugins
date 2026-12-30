@@ -8,6 +8,8 @@ Tollarch ships its own [manifests](https://github.com/caoergou/tollarch/tree/mai
 
 [简体中文](README.zh-CN.md)
 
+Already running Portico? [Move the installed packages with your gateway](docs/upgrade-and-withdrawal.md) and keep their signatures.
+
 ## Packages
 
 | Provider | Input | What you get |
